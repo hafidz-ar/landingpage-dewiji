@@ -1,0 +1,46 @@
+# Ignore WordPress core folders and files
+/wp-admin/
+/wp-includes/
+/*.php
+!/index.php
+!/wp-config-sample.php
+
+# Keep documentation and markdown files in the root
+!/DOKUMENTASI.md
+!/STUDIO.md
+!/AGENTS.md
+!/CLAUDE.md
+!/implementation_plan.md
+!/.gitignore
+
+# Ignore local configuration and server files
+wp-config.php
+.htaccess
+sitemap.xml
+sitemap.xml.gz
+
+# Ignore uploads, cache, and temp files
+wp-content/uploads/
+wp-content/blogs.dir/
+wp-content/upgrade/
+wp-content/backup-db/
+wp-content/backups/
+wp-content/cache/
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+
+# Logs
+*.log
+wp-content/debug.log
+
+# OS/IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# SASS / Build cache & Package logs
+.sass-cache/
+npm-debug.log
+yarn-debug.log
+yarn-error.log

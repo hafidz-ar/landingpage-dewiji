@@ -1,0 +1,91 @@
+/*
+Theme Name: Kadence Child Dewiji
+Theme URI: https://dewijiyogyakarta.com/
+Description: Child theme for Dewiji Yogyakarta Tour & Travel Landing Page, built on Kadence theme.
+Author: Antigravity AI
+Author URI: https://google.com/
+Template: kadence
+Version: 1.0.0
+Text Domain: kadence-child-dewiji
+*/
+
+/* Import Modern Premium Typography from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* Custom Design Tokens & Variables for Premium Aesthetics */
+:root {
+    --dewiji-primary: #1A365D;         /* Deep Navy */
+    --dewiji-primary-light: #2A4365;   /* Lighter Navy */
+    --dewiji-secondary: #D69E2E;       /* Elegant Gold */
+    --dewiji-secondary-hover: #B7791F; /* Darker Gold */
+    --dewiji-accent: #2B6CB0;          /* Subtle Royal Blue */
+    --dewiji-dark: #1A202C;            /* Dark Slate */
+    --dewiji-light: #F7FAFC;           /* Soft Light Gray */
+    --dewiji-success: #25D366;         /* Official WhatsApp Green */
+    --dewiji-success-hover: #128C7E;   /* Darker WhatsApp Green */
+    --dewiji-text: #2D3748;            /* Soft Charcoal */
+    --dewiji-text-muted: #718096;      /* Slate Gray */
+    --dewiji-font-body: 'Plus Jakarta Sans', sans-serif;
+    --dewiji-font-heading: 'Outfit', sans-serif;
+    --dewiji-transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --dewiji-shadow: 0 10px 30px -10px rgba(26, 54, 93, 0.1);
+    --dewiji-shadow-hover: 0 20px 40px -15px rgba(26, 54, 93, 0.2);
+}
+
+/* Global Font Override & Reset */
+body, button, input, select, textarea {
+    font-family: var(--dewiji-font-body) !important;
+    color: var(--dewiji-text);
+}
+h1, h2, h3, h4, h5, h6, .wp-block-heading {
+    font-family: var(--dewiji-font-heading) !important;
+    font-weight: 700;
+    color: var(--dewiji-primary);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Header / Navigation Menu Adjustments */
+.site-header {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+.main-navigation ul li a {
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    color: var(--dewiji-primary) !important;
+    transition: var(--dewiji-transition);
+}
+.main-navigation ul li a:hover {
+    color: var(--dewiji-secondary) !important;
+}
+
+/* Cover / Hero Section Enhancements */
+.wp-block-cover {
+    position: relative;
+    overflow: hidden;
+}
+.wp-block-cover h1 {
+    letter-spacing: -1px;
+    line-height: 1.2;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.wp-block-cover p {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-weight: 500;
+}
+
+/* Custom Gutenberg Buttons Styling */
+.wp-block-button__link {
+    transition: var(--dewiji-transition) !important;
+    box-shadow: 0 4px 14px rgba(214, 158, 46, 0.4);
+}
+.wp-block-button__link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(214, 158, 46, 0.6);
+    background-color: var(--dewiji-secondary-hover) !important;
+}

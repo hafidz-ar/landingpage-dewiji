@@ -1,0 +1,454 @@
+/* CSS Styles for Dewiji Components (Revisian Akhir - Premium & Accessible) */
+
+/* Global Keyboard Tab Focus Styling for Accessibility (WCAG Compliance) */
+a:focus, button:focus, summary:focus, details[open] summary:focus {
+    outline: 3px solid var(--dewiji-secondary) !important;
+    outline-offset: 4px !important;
+    box-shadow: 0 0 10px rgba(214, 158, 46, 0.5) !important;
+}
+
+/* Neutral Info Alert Box style for Empty CPT states */
+.dewiji-empty-state {
+    background-color: #F7FAFC;
+    border: 2px dashed rgba(43, 108, 176, 0.2);
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    max-width: 700px;
+    margin: 30px auto;
+}
+.dewiji-empty-state h4 {
+    font-size: 1.35rem;
+    color: var(--dewiji-primary);
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+.dewiji-empty-state p {
+    font-size: 0.95rem;
+    color: var(--dewiji-text-muted);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+.dewiji-empty-state .dewiji-card-btn {
+    display: inline-block;
+    width: auto;
+    padding: 12px 30px;
+    font-weight: 700;
+}
+
+/* Glassmorphism & Card Utility classes */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: var(--dewiji-shadow);
+}
+
+/* Floating WhatsApp Admin Button (Safe Area & Touch Targets) */
+.btn-whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    bottom: max(30px, env(safe-area-inset-bottom));
+    right: 30px;
+    background-color: var(--dewiji-success);
+    color: #fff !important;
+    border-radius: 50px;
+    padding: 14px 28px;
+    box-shadow: 0 15px 30px -5px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1rem; /* 16px font-size for touch button labels */
+    text-decoration: none !important;
+    transition: var(--dewiji-transition);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.btn-whatsapp-float:hover {
+    transform: translateY(-4px) scale(1.05);
+    background-color: var(--dewiji-success-hover);
+    box-shadow: 0 20px 40px -5px rgba(18, 140, 126, 0.6);
+}
+.btn-whatsapp-float svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+/* Trust Bar / Statistics Grid Styling */
+.trust-bar {
+    background: linear-gradient(135deg, var(--dewiji-primary) 0%, var(--dewiji-primary-light) 100%);
+    color: #fff;
+    padding: 50px 20px;
+    border-bottom: 4px solid var(--dewiji-secondary);
+}
+.trust-bar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+.trust-item {
+    padding: 10px;
+}
+.trust-item h3 {
+    font-size: 3rem;
+    color: var(--dewiji-secondary) !important;
+    margin: 0 0 8px 0;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+.trust-item p {
+    font-size: 0.95rem; /* 15px readability */
+    font-weight: 600;
+    margin: 0;
+    color: #E2E8F0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Card Styling for CPT Items */
+.dewiji-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin: 30px 0;
+}
+.dewiji-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(226, 232, 240, 0.85); /* Clean border */
+    box-shadow: 0 4px 15px rgba(26, 54, 93, 0.03); /* Soft subtle shadow */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: var(--dewiji-transition);
+}
+
+/* Desktop Only Lift Hover Effect (Prevents touch mobile issues) */
+@media (hover: hover) {
+    .dewiji-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--dewiji-shadow-hover);
+        border-color: rgba(214, 158, 46, 0.3);
+    }
+    .dewiji-card:hover .dewiji-card-img img {
+        transform: scale(1.08);
+    }
+    .hover-scale:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--dewiji-shadow-hover);
+    }
+    .dewiji-gallery-item img, .dewiji-ig-item img {
+        transition: var(--dewiji-transition);
+    }
+    .dewiji-gallery-item:hover img, .dewiji-ig-item:hover img {
+        transform: scale(1.1);
+    }
+}
+
+.dewiji-card-img {
+    aspect-ratio: 4 / 3; /* Fixed aspect ratio to avoid layout shift */
+    overflow: hidden;
+    position: relative;
+    background: #edf2f7;
+}
+.dewiji-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--dewiji-transition);
+}
+.dewiji-card-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: linear-gradient(135deg, var(--dewiji-secondary) 0%, #B7791F 100%);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem; /* Upgraded readability badge size */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(183, 121, 31, 0.4);
+}
+.dewiji-card-body {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.dewiji-card-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--dewiji-primary);
+    margin-top: 0;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+.dewiji-card-meta {
+    font-size: 0.92rem; /* Upgraded text readability size */
+    color: var(--dewiji-text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid #EDF2F7;
+    padding-bottom: 15px;
+}
+.dewiji-card-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+.dewiji-card-meta a {
+    color: var(--dewiji-accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+.dewiji-card-meta a:hover {
+    text-decoration: underline;
+}
+.dewiji-card-price {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--dewiji-primary);
+    margin-top: auto;
+    margin-bottom: 25px;
+}
+.dewiji-card-price span {
+    font-size: 0.95rem; /* Upgraded readability suffix size */
+    font-weight: 500;
+    color: var(--dewiji-text-muted);
+}
+.dewiji-card-btn-wa {
+    width: 100%;
+    text-align: center;
+    background: var(--dewiji-success);
+    color: #fff !important;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem; /* Upgraded readability button size (16px) */
+    text-decoration: none !important;
+    transition: var(--dewiji-transition);
+    border: 2px solid var(--dewiji-success);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+}
+
+@media (hover: hover) {
+    .dewiji-card-btn-wa:hover {
+        background: transparent;
+        color: var(--dewiji-success) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(37, 211, 102, 0.3);
+    }
+}
+
+/* FAQ Details/Summary Accordion (Accessible, No-JS) */
+.dewiji-faq-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    max-width: 800px;
+    margin: 0 auto;
+}
+.dewiji-faq-item {
+    border-bottom: 1px solid #E2E8F0;
+    padding: 20px 10px;
+    transition: var(--dewiji-transition);
+}
+.dewiji-faq-item:last-child {
+    border-bottom: none;
+}
+.dewiji-faq-item[open] {
+    border-left: 4px solid var(--dewiji-secondary);
+    padding-left: 15px;
+    background-color: #FAF5FF;
+}
+.dewiji-faq-question {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--dewiji-primary);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    list-style: none; /* Hide default list marker */
+    outline: none;
+    user-select: none;
+    transition: var(--dewiji-transition);
+}
+.dewiji-faq-question::-webkit-details-marker {
+    display: none; /* Hide default triangle on Safari */
+}
+.dewiji-faq-question:hover {
+    color: var(--dewiji-secondary);
+}
+.faq-icon {
+    font-size: 1.5rem;
+    color: var(--dewiji-secondary);
+    transition: transform 0.3s ease;
+    line-height: 1;
+}
+.dewiji-faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    color: var(--dewiji-primary);
+}
+.dewiji-faq-answer {
+    padding-top: 15px;
+    color: var(--dewiji-text-muted);
+    font-size: 0.95rem; /* Readability */
+    line-height: 1.6;
+}
+
+/* Testimonial Cards Specific styles */
+.dewiji-card-grid > div[style*="padding: 25px"] {
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    background: #fff;
+    transition: var(--dewiji-transition);
+    position: relative;
+    overflow: hidden;
+}
+.dewiji-card-grid > div[style*="padding: 25px"]::after {
+    content: "“";
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 8rem;
+    color: rgba(214, 158, 46, 0.08);
+    font-family: serif;
+    line-height: 1;
+    pointer-events: none;
+}
+.dewiji-card-grid > div[style*="padding: 25px"] p {
+    font-size: 0.98rem; /* Upgraded testimonial body font size (15px) */
+    color: var(--dewiji-text);
+}
+
+/* Why Choose Us & Alur Pemesanan columns decoration */
+.wp-block-columns .wp-block-column.has-border-color {
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    transition: var(--dewiji-transition);
+}
+
+@media (hover: hover) {
+    .wp-block-columns .wp-block-column.has-border-color:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--dewiji-shadow-hover);
+        border-color: rgba(214, 158, 46, 0.3) !important;
+    }
+}
+
+/* Custom styles for Dewiji Button Class */
+.dewiji-card-btn {
+    width: 100%;
+    text-align: center;
+    background: var(--dewiji-primary);
+    color: #fff !important;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem; /* Upgraded readability button size (16px) */
+    text-decoration: none !important;
+    transition: var(--dewiji-transition);
+    border: 2px solid var(--dewiji-primary);
+    box-shadow: 0 4px 10px rgba(26, 54, 93, 0.1);
+}
+
+@media (hover: hover) {
+    .dewiji-card-btn:hover {
+        background: transparent;
+        color: var(--dewiji-primary) !important;
+        box-shadow: var(--dewiji-shadow-hover);
+    }
+}
+
+/* Responsive Overrides */
+@media (max-width: 1024px) {
+    .dewiji-maps-columns {
+        flex-direction: column !important;
+    }
+}
+@media (max-width: 768px) {
+    .trust-bar-grid {
+        gap: 25px;
+    }
+    .trust-item h3 {
+        font-size: 2.2rem;
+    }
+    .dewiji-card-img {
+        aspect-ratio: 4 / 3;
+    }
+    .btn-whatsapp-float {
+        bottom: 20px;
+        bottom: max(20px, env(safe-area-inset-bottom));
+        right: 20px;
+        padding: 12px 24px;
+        font-size: 0.95rem;
+    }
+    .wp-block-cover h1 {
+        font-size: 2.2rem !important;
+    }
+    .dewiji-instagram-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+/* Header WhatsApp Menu Button styling */
+.main-navigation ul li.menu-btn-wa a {
+    background-color: var(--dewiji-secondary) !important;
+    color: #fff !important;
+    padding: 8px 20px !important;
+    border-radius: 50px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 10px rgba(214, 158, 46, 0.3);
+    margin-left: 15px;
+    transition: var(--dewiji-transition);
+}
+.main-navigation ul li.menu-btn-wa a:hover {
+    background-color: var(--dewiji-secondary-hover) !important;
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(214, 158, 46, 0.5);
+}
+
+/* Adjustments for mobile navigation */
+@media (max-width: 1024px) {
+    .main-navigation ul li.menu-btn-wa a {
+        margin-left: 0;
+        margin-top: 10px;
+        display: inline-block;
+    }
+}
+
+/* Hero Cover Custom Gradient Overlay */
+.dewiji-hero-cover .wp-block-cover__background {
+    background: linear-gradient(135deg, rgba(26, 54, 93, 0.85) 0%, rgba(10, 20, 40, 0.5) 50%, rgba(26, 54, 93, 0.85) 100%) !important;
+    opacity: 0.9 !important;
+}
+.dewiji-hero-cover h1 {
+    font-family: var(--dewiji-font-heading) !important;
+    font-weight: 800 !important;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+}
