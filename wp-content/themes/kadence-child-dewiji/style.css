@@ -10,37 +10,81 @@ Text Domain: kadence-child-dewiji
 */
 
 /* Import Modern Premium Typography from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
 
 /* Custom Design Tokens & Variables for Premium Aesthetics */
 :root {
-    --dewiji-primary: #1A365D;         /* Deep Navy */
-    --dewiji-primary-light: #2A4365;   /* Lighter Navy */
-    --dewiji-secondary: #D69E2E;       /* Elegant Gold */
-    --dewiji-secondary-hover: #B7791F; /* Darker Gold */
-    --dewiji-accent: #2B6CB0;          /* Subtle Royal Blue */
-    --dewiji-dark: #1A202C;            /* Dark Slate */
-    --dewiji-light: #F7FAFC;           /* Soft Light Gray */
-    --dewiji-success: #25D366;         /* Official WhatsApp Green */
-    --dewiji-success-hover: #128C7E;   /* Darker WhatsApp Green */
-    --dewiji-text: #2D3748;            /* Soft Charcoal */
-    --dewiji-text-muted: #718096;      /* Slate Gray */
-    --dewiji-font-body: 'Plus Jakarta Sans', sans-serif;
-    --dewiji-font-heading: 'Outfit', sans-serif;
-    --dewiji-transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    --dewiji-shadow: 0 10px 30px -10px rgba(26, 54, 93, 0.1);
-    --dewiji-shadow-hover: 0 20px 40px -15px rgba(26, 54, 93, 0.2);
+    /* PRIMARY — Emerald Teal */
+    --color-primary-dark:    #00856A;
+    --color-primary:         #00B894;
+    --color-primary-light:   #55EFC4;
+    --color-primary-soft:    rgba(0, 184, 148, 0.1);
+
+    /* SECONDARY — Ocean Cyan */
+    --color-secondary-dark:  #0984E3;
+    --color-secondary:       #00CFFF;
+    --color-secondary-light: #74B9FF;
+    --color-secondary-soft:  rgba(0, 207, 255, 0.1);
+
+    /* ACCENT — Warm Amber Gold */
+    --color-accent-warm:     #E17055;
+    --color-accent:          #FDCB6E;
+    --color-accent-soft:     #FFF3CD;
+
+    /* NEUTRAL */
+    --color-neutral-900:     #1A1A2E;
+    --color-neutral-800:     #2D3436;
+    --color-neutral-600:     #636E72;
+    --color-neutral-300:     #B2BEC3;
+    --color-neutral-200:     #DFE6E9;
+    --color-neutral-100:     #F0F3F5;
+    --color-neutral-50:      #F8F9FA;
+    --color-white:           #FFFFFF;
+
+    /* SEMANTIC */
+    --color-success:         #25D366;
+    --color-success-hover:   #128C7E;
+    --color-warning:         #FDCB6E;
+    --color-danger:          #D63031;
+    --color-info:            #0984E3;
+
+    /* GRADIENTS */
+    --gradient-brand:        linear-gradient(135deg, #00856A, #00CFFF);
+    --gradient-brand-hover:  linear-gradient(135deg, #006B55, #00B8E6);
+    --gradient-hero-overlay: linear-gradient(180deg, rgba(26,26,46,0.7) 0%, rgba(0,133,106,0.4) 100%);
+    --gradient-cta:          linear-gradient(135deg, #E17055, #FDCB6E);
+    --gradient-cta-hover:    linear-gradient(135deg, #C0563D, #E5B45A);
+    --gradient-card:         linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(0,184,148,0.05) 100%);
+    --gradient-footer:       linear-gradient(180deg, #1A1A2E, #2D3436);
+
+    /* SHADOWS */
+    --shadow-sm:    0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md:    0 4px 16px rgba(0, 0, 0, 0.10);
+    --shadow-lg:    0 8px 32px rgba(0, 0, 0, 0.12);
+    --shadow-glow:  0 0 20px rgba(0, 184, 148, 0.25);
+    --shadow-card:  0 4px 20px rgba(0, 0, 0, 0.08);
+
+    /* BORDER RADIUS */
+    --radius-sm:   8px;
+    --radius-md:   12px;
+    --radius-lg:   16px;
+    --radius-xl:   24px;
+    --radius-full: 9999px;
+
+    /* TRANSITION */
+    --transition-base: all 0.3s ease;
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Global Font Override & Reset */
 body, button, input, select, textarea {
-    font-family: var(--dewiji-font-body) !important;
-    color: var(--dewiji-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    color: var(--color-neutral-800);
 }
 h1, h2, h3, h4, h5, h6, .wp-block-heading {
-    font-family: var(--dewiji-font-heading) !important;
+    font-family: 'Poppins', 'Inter', sans-serif !important;
     font-weight: 700;
-    color: var(--dewiji-primary);
+    color: var(--color-neutral-900);
 }
 
 html {
@@ -49,19 +93,18 @@ html {
 
 /* Custom Header / Navigation Menu Adjustments */
 .site-header {
-    background: rgba(255, 255, 255, 0.9) !important;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    background: var(--gradient-brand) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    border-bottom: none;
 }
 .main-navigation ul li a {
-    font-weight: 600 !important;
-    font-size: 0.95rem !important;
-    color: var(--dewiji-primary) !important;
-    transition: var(--dewiji-transition);
+    font-weight: 500 !important;
+    font-size: 1.05rem !important;
+    color: #FFFFFF !important;
+    transition: var(--transition-base);
 }
 .main-navigation ul li a:hover {
-    color: var(--dewiji-secondary) !important;
+    color: var(--color-accent) !important;
 }
 
 /* Cover / Hero Section Enhancements */
@@ -72,20 +115,45 @@ html {
 .wp-block-cover h1 {
     letter-spacing: -1px;
     line-height: 1.2;
+    color: #FFFFFF;
     text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 .wp-block-cover p {
+    color: rgba(255, 255, 255, 0.85);
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     font-weight: 500;
 }
 
 /* Custom Gutenberg Buttons Styling */
 .wp-block-button__link {
-    transition: var(--dewiji-transition) !important;
-    box-shadow: 0 4px 14px rgba(214, 158, 46, 0.4);
+    transition: var(--transition-smooth) !important;
+    background: var(--gradient-cta) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: var(--radius-full) !important;
+    padding: 14px 36px !important;
+    font-weight: 600 !important;
+    box-shadow: var(--shadow-md);
 }
 .wp-block-button__link:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(214, 158, 46, 0.6);
-    background-color: var(--dewiji-secondary-hover) !important;
+    background: var(--gradient-cta-hover) !important;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(225, 112, 85, 0.35);
+}
+
+/* Reset gap putih di atas Hero pada halaman utama */
+.home .content-container,
+.home #inner-wrap,
+.home .site-container-wrap {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+.home #primary,
+.home article.page,
+.home .entry-content-wrap,
+.home .entry-content {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
 }

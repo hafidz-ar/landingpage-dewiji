@@ -18,7 +18,7 @@ $thumbnail_id = get_post_thumbnail_id( $post_id );
 
 $stars = str_repeat( '★', intval( $rating ? $rating : 5 ) ) . str_repeat( '☆', 5 - intval( $rating ? $rating : 5 ) );
 ?>
-<div class="dewiji-card hover-scale" style="background:#fff; padding: 25px;">
+<div class="testimoni-card">
     <div style="display:flex; align-items:center; gap: 15px; margin-bottom: 15px;">
         <?php if ( $thumbnail_id ) : ?>
             <?php echo wp_get_attachment_image( $thumbnail_id, 'thumbnail', false, array(
@@ -33,12 +33,12 @@ $stars = str_repeat( '★', intval( $rating ? $rating : 5 ) ) . str_repeat( '☆
         <?php endif; ?>
         
         <div>
-            <h4 style="margin:0; font-size:1.1rem; font-weight:700; color:var(--dewiji-primary);"><?php echo esc_html( $title ); ?></h4>
-            <span style="color: var(--dewiji-secondary); font-size: 1.1rem; letter-spacing: 2px;" aria-label="<?php echo esc_attr($rating); ?> Bintang"><?php echo esc_html( $stars ); ?></span>
+            <h4 style="margin:0; font-size:1.1rem; font-weight:700; color:var(--color-neutral-900);"><?php echo esc_html( $title ); ?></h4>
+            <span style="color: var(--color-accent); font-size: 1.1rem; letter-spacing: 2px;" aria-label="<?php echo esc_attr($rating); ?> Bintang"><?php echo esc_html( $stars ); ?></span>
         </div>
     </div>
     
-    <p style="font-size: 0.98rem; line-height: 1.6; color: var(--dewiji-text); margin: 0; font-style: italic;">
+    <p style="font-size: 0.98rem; line-height: 1.6; color: var(--color-neutral-600); margin: 0; font-style: italic;">
         "<?php echo esc_html( $ulasan ? $ulasan : get_the_excerpt() ); ?>"
     </p>
 </div>

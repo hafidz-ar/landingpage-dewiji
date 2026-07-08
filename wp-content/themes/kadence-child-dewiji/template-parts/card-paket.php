@@ -41,7 +41,7 @@ $wa_url = get_dewiji_whatsapp_link( $wa_msg );
         <h3 class="dewiji-card-title"><?php echo esc_html( $title ); ?></h3>
         
         <?php if ( $destinasi_wisata ) : ?>
-            <div style="font-size: 0.8rem; margin-bottom: 12px; color: var(--dewiji-accent); font-weight: 700;">
+            <div style="font-size: 0.8rem; margin-bottom: 12px; color: var(--color-primary-dark); font-weight: 700;">
                 📍 Kunjungan: 
                 <?php 
                 $dest_names = array();
@@ -61,7 +61,7 @@ $wa_url = get_dewiji_whatsapp_link( $wa_msg );
         
         <div class="dewiji-card-price" style="display: flex; flex-direction: column;">
             <?php if ( intval( $harga_paket ) > 0 ) : ?>
-                <span style="font-size: 0.85rem; font-weight: 700; color: var(--dewiji-text-muted); margin-bottom: 2px;">Mulai dari</span>
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--color-neutral-600); margin-bottom: 2px;">Mulai dari</span>
             <?php endif; ?>
             <div>
                 <?php 

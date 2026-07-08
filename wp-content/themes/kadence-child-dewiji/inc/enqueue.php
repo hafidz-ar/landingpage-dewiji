@@ -29,3 +29,30 @@ function dewiji_enqueue_child_theme_styles() {
         );
     }
 }
+
+// Scroll Reveal Animation (Lightweight, no library)
+add_action( 'wp_footer', 'dewiji_scroll_reveal_script' );
+function dewiji_scroll_reveal_script() {
+    ?>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var revealElements = document.querySelectorAll('.dewiji-keunggulan-item, .dewiji-card, .trust-item, .dewiji-alur-step, .dewiji-faq-item, .testimoni-card');
+        revealElements.forEach(function(el) {
+            el.classList.add('reveal');
+        });
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        revealElements.forEach(function(el) {
+            observer.observe(el);
+        });
+    });
+    </script>
+    <?php
+}
+

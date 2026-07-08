@@ -56,7 +56,7 @@ $wa_url = get_dewiji_whatsapp_link( $wa_msg );
             echo esc_html( $formatted_12j ); 
             ?>
             <?php if ( $harga_full ) : ?>
-                <div style="font-size: 0.95rem; font-weight: 700; margin-top: 5px; color: var(--dewiji-secondary);">
+                <div style="font-size: 0.95rem; font-weight: 700; margin-top: 5px; color: var(--color-primary-dark);">
                     <?php 
                     $formatted_full = dewiji_format_price( $harga_full, ' / Full Day', 'Hubungi untuk harga' );
                     echo esc_html( $formatted_full ); 

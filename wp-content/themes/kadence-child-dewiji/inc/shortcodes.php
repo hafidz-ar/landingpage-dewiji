@@ -466,3 +466,73 @@ function dewiji_footer_cta_shortcode() {
     include get_stylesheet_directory() . '/template-parts/footer-cta.php';
     return ob_get_clean();
 }
+
+/**
+ * 12. Shortcode: Keunggulan Layanan (Why Choose Us)
+ * [dewiji_keunggulan]
+ */
+add_shortcode( 'dewiji_keunggulan', 'dewiji_keunggulan_shortcode' );
+function dewiji_keunggulan_shortcode() {
+    ob_start();
+    ?>
+    <div class="dewiji-keunggulan-section">
+        <div class="dewiji-keunggulan-item hover-scale">
+            <div class="dewiji-keunggulan-icon">💰</div>
+            <h3><?php echo esc_html( 'Harga Transparan' ); ?></h3>
+            <p><?php echo esc_html( 'Tidak ada biaya tersembunyi. Semua tarif tertera jelas sejak awal, tanpa tambahan biaya di kemudian hari.' ); ?></p>
+        </div>
+        <div class="dewiji-keunggulan-item hover-scale">
+            <div class="dewiji-keunggulan-icon">🧑‍✈️</div>
+            <h3><?php echo esc_html( 'Driver Ramah & Berpengalaman' ); ?></h3>
+            <p><?php echo esc_html( 'Tim driver profesional kami mengenal setiap rute wisata Yogyakarta dan siap memberikan rekomendasi terbaik.' ); ?></p>
+        </div>
+        <div class="dewiji-keunggulan-item hover-scale">
+            <div class="dewiji-keunggulan-icon">🛤️</div>
+            <h3><?php echo esc_html( 'Rute Fleksibel' ); ?></h3>
+            <p><?php echo esc_html( 'Bebas memilih dan menyesuaikan destinasi wisata sesuai keinginan Anda. Itinerary bisa diubah kapan saja.' ); ?></p>
+        </div>
+    </div>
+    <?php
+    return ob_get_clean();
+}
+
+/**
+ * 13. Shortcode: Alur Pemesanan (How to Book)
+ * [dewiji_alur_pemesanan]
+ */
+add_shortcode( 'dewiji_alur_pemesanan', 'dewiji_alur_pemesanan_shortcode' );
+function dewiji_alur_pemesanan_shortcode() {
+    ob_start();
+    ?>
+    <div class="dewiji-alur-wrapper">
+        <div class="dewiji-alur-section">
+            <div class="dewiji-alur-step hover-scale">
+                <div class="dewiji-alur-number">1</div>
+                <div class="dewiji-alur-icon">📦</div>
+                <h4><?php echo esc_html( 'Pilih Paket / Mobil' ); ?></h4>
+                <p><?php echo esc_html( 'Jelajahi katalog paket wisata dan armada mobil di halaman ini.' ); ?></p>
+            </div>
+            <div class="dewiji-alur-step hover-scale">
+                <div class="dewiji-alur-number">2</div>
+                <div class="dewiji-alur-icon">💬</div>
+                <h4><?php echo esc_html( 'Konsultasi via WhatsApp' ); ?></h4>
+                <p><?php echo esc_html( 'Hubungi admin Dewiji untuk konfirmasi jadwal dan ketersediaan.' ); ?></p>
+            </div>
+            <div class="dewiji-alur-step hover-scale">
+                <div class="dewiji-alur-number">3</div>
+                <div class="dewiji-alur-icon">✅</div>
+                <h4><?php echo esc_html( 'Konfirmasi & Pembayaran' ); ?></h4>
+                <p><?php echo esc_html( 'Lakukan konfirmasi booking dan pembayaran DP sesuai kesepakatan.' ); ?></p>
+            </div>
+            <div class="dewiji-alur-step hover-scale">
+                <div class="dewiji-alur-number">4</div>
+                <div class="dewiji-alur-icon">🎉</div>
+                <h4><?php echo esc_html( 'Liburan Dimulai!' ); ?></h4>
+                <p><?php echo esc_html( 'Tim Dewiji menjemput Anda sesuai jadwal yang telah disepakati.' ); ?></p>
+            </div>
+        </div>
+    </div>
+    <?php
+    return ob_get_clean();
+}
+
